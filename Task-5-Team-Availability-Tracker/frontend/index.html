@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="A clear, current view of your team's availability.">
+  <title>Team Availability — TEAMSPACE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="TEAMSPACE home"><span class="brand-symbol" aria-hidden="true">t</span><span>TEAMSPACE</span></a>
+    <div class="topbar-meta"><span class="live-dot" aria-hidden="true"></span><span>Live team overview</span></div>
+  </header>
+
+  <main id="top" class="page-shell">
+    <section class="page-heading" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">PEOPLE &amp; OPERATIONS</p>
+        <h1 id="page-title">Team Availability</h1>
+        <p class="page-subtitle">Manage and monitor your team's current availability.</p>
+      </div>
+      <div class="date-display"><span class="date-icon" aria-hidden="true">◷</span><span id="current-date">Today</span></div>
+    </section>
+
+    <section class="summary-grid" aria-label="Team availability summary">
+      <article class="summary-card summary-total"><div class="summary-top"><span class="summary-label">TOTAL MEMBERS</span><span class="summary-icon" aria-hidden="true"><span class="people-icon">●●</span></span></div><div class="summary-value" id="total-count">—</div><p class="summary-caption">People in your workspace</p></article>
+      <article class="summary-card summary-available"><div class="summary-top"><span class="summary-label">AVAILABLE</span><span class="status-indicator available-indicator" aria-hidden="true"></span></div><div class="summary-value" id="available-count">—</div><p class="summary-caption">Ready to collaborate</p></article>
+      <article class="summary-card summary-unavailable"><div class="summary-top"><span class="summary-label">UNAVAILABLE</span><span class="status-indicator unavailable-indicator" aria-hidden="true"></span></div><div class="summary-value" id="unavailable-count">—</div><p class="summary-caption">Away or focused elsewhere</p></article>
+    </section>
+
+    <section class="team-section" aria-labelledby="team-title">
+      <div class="team-heading">
+        <div><p class="eyebrow">YOUR WORKSPACE</p><h2 id="team-title">Team Members <span id="member-total" class="member-total">—</span></h2><p class="section-description">A quick view of who's here and ready to work.</p></div>
+        <div class="toolbar">
+          <label class="search-field"><span class="search-icon" aria-hidden="true">⌕</span><span class="sr-only">Search name, role or department</span><input id="search-input" type="search" placeholder="Search team…" autocomplete="off"></label>
+          <div class="filter-group" role="group" aria-label="Filter by availability"><button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All</button><button class="filter-button" type="button" data-filter="available" aria-pressed="false">Available</button><button class="filter-button" type="button" data-filter="unavailable" aria-pressed="false">Unavailable</button></div>
+        </div>
+      </div>
+      <p class="section-feedback" id="section-feedback" role="status" aria-live="polite"></p>
+      <div class="member-list" id="member-list" aria-live="polite" aria-busy="true"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <footer class="footer"><span class="footer-brand">TEAMSPACE</span><span class="footer-divider" aria-hidden="true"></span><p>Clear teams do their best work.</p><span class="footer-note">PEOPLE FIRST, ALWAYS</span></footer>
+</body>
+</html>
